@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Left border for priority -->
+    <item android:left="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#F44336"/>
+            <size android:width="4dp"/>
+        </shape>
+    </item>
+    <!-- Main background -->
+    <item android:left="4dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFF"/>
+            <corners
+                android:topRightRadius="8dp"
+                android:bottomRightRadius="8dp"/>
+        </shape>
+    </item>
+</layer-list>
