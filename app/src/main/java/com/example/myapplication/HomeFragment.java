@@ -15,6 +15,17 @@ public class HomeFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_home, container, false);
+        View view = inflater.inflate(R.layout.fragment_home, container, false);
+
+        android.widget.TextView tvWelcome = view.findViewById(R.id.tvWelcome);
+        com.google.firebase.auth.FirebaseUser user = com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser();
+
+        if (user != null && user.getDisplayName() != null && !user.getDisplayName().isEmpty()) {
+            tvWelcome.setText("Welcome, " + user.getDisplayName());
+        } else {
+            tvWelcome.setText("Welcome to StudentHub Dashboard");
+        }
+
+        return view;
     }
 }
