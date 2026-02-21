@@ -3,9 +3,14 @@ package com.example.myapplication;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.activity.EdgeToEdge;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 public class DashboardActivity extends AppCompatActivity {
 
@@ -14,7 +19,14 @@ public class DashboardActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_dashboard);
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
 
         // Check for Gesture Navigation (Returning from Tasks/Notes)
         if (getIntent().hasExtra("FROM_GESTURE")) {
@@ -35,6 +47,28 @@ public class DashboardActivity extends AppCompatActivity {
         btnNotes = findViewById(R.id.btnNotes);
         btnReminders = findViewById(R.id.btnReminders);
         btnLogout = findViewById(R.id.btnLogout);
+
+        ImageView ivToolbarProfile = findViewById(R.id.ivToolbarProfile);
+        com.google.firebase.auth.FirebaseUser user = com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser();
+
+        if (user != null) {
+            // Save email to SharedPreferences as requested
+            android.content.SharedPreferences sharedPreferences = getSharedPreferences("UserPrefs", android.content.Context.MODE_PRIVATE);
+            android.content.SharedPreferences.Editor editor = sharedPreferences.edit();
+            editor.putString("user_email", user.getEmail());
+            editor.apply();
+
+            // Load Profile Picture using Glide
+            com.bumptech.glide.Glide.with(this)
+                    .load(user.getPhotoUrl())
+                    .placeholder(android.R.drawable.ic_menu_myplaces)
+                    .circleCrop()
+                    .into(ivToolbarProfile);
+        }
+
+        ivToolbarProfile.setOnClickListener(v -> {
+            startActivity(new Intent(DashboardActivity.this, ProfileActivity.class));
+        });
 
         // Load HomeFragment (Lab Experiment 3 Requirement)
         if (savedInstanceState == null) {
